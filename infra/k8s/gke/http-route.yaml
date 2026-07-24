@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: naughty-aishwarya-2fa12f0a96-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-west-2-backstractelb-ebed64-coll-f44b24d36c6c4aeba6fdfa70aefbc1be
+      backendRefs:
+        - name: naughty-aishwarya-2fa12f0a96-srv
+          port: 80
